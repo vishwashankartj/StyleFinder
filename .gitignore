@@ -1,0 +1,103 @@
+# ================================
+# Dependencies
+# ================================
+node_modules/
+package-lock.json
+venv/
+.venv/
+env/
+.env/
+pip-wheel-metadata/
+
+# ================================
+# Python
+# ================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+*.manifest
+*.spec
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ================================
+# Environment Variables
+# ================================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+*.env
+
+# ================================
+# Build Outputs
+# ================================
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+
+# ================================
+# IDE / Editors
+# ================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# ================================
+# OS Generated
+# ================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ================================
+# Logs
+# ================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+uvicorn.log
+pnpm-debug.log*
+
+# ================================
+# Testing
+# ================================
+coverage/
+.coverage
+htmlcov/
+.nyc_output/
+junit.xml
+
+# ================================
+# Misc
+# ================================
+*.tmp
+*.temp
+*.bak
+.cache/
+.parcel-cache/
+*.pid
+*.seed

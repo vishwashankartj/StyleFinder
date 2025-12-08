@@ -1,0 +1,202 @@
+/* Loading State Styles */
+.loading-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+}
+
+.loading-content {
+    max-width: 400px;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Animated Scanner Effect */
+.loading-scanner {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto var(--space-8);
+}
+
+.loading-image-container {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    position: relative;
+}
+
+.loading-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.scanner-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            var(--color-primary) 20%,
+            var(--color-secondary) 50%,
+            var(--color-primary) 80%,
+            transparent 100%);
+    box-shadow:
+        0 0 20px var(--color-primary),
+        0 0 40px var(--color-primary),
+        0 0 60px var(--color-secondary);
+    animation: scan 2s ease-in-out infinite;
+}
+
+@keyframes scan {
+    0% {
+        top: 0;
+    }
+
+    50% {
+        top: calc(100% - 4px);
+    }
+
+    100% {
+        top: 0;
+    }
+}
+
+.scanner-corners {
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-radius: var(--radius-2xl);
+}
+
+.scanner-corners::before,
+.scanner-corners::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--color-primary);
+}
+
+.scanner-corners::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+    border-radius: var(--radius-lg) 0 0 0;
+}
+
+.scanner-corners::after {
+    top: -2px;
+    right: -2px;
+    border-left: none;
+    border-bottom: none;
+    border-radius: 0 var(--radius-lg) 0 0;
+}
+
+.scanner-corners-bottom {
+    position: absolute;
+    inset: 0;
+}
+
+.scanner-corners-bottom::before,
+.scanner-corners-bottom::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--color-primary);
+}
+
+.scanner-corners-bottom::before {
+    bottom: -2px;
+    left: -2px;
+    border-right: none;
+    border-top: none;
+    border-radius: 0 0 0 var(--radius-lg);
+}
+
+.scanner-corners-bottom::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+    border-radius: 0 0 var(--radius-lg) 0;
+}
+
+/* Text */
+.loading-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+}
+
+.loading-subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-6);
+}
+
+/* Progress Steps */
+.loading-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    text-align: left;
+}
+
+.loading-step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-glass);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-base);
+}
+
+.loading-step.active {
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.loading-step.complete {
+    color: var(--color-success);
+}
+
+.step-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+}
+
+.step-icon.spinning {
+    animation: spin 1s linear infinite;
+}
+
+.step-text {
+    flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .loading-scanner {
+        width: 220px;
+        height: 220px;
+    }
+
+    .loading-title {
+        font-size: var(--font-size-xl);
+    }
+}

@@ -1,0 +1,293 @@
+/* Price Panel Styles */
+.price-panel-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    animation: fadeIn 0.2s ease forwards;
+}
+
+.price-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg-secondary);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    z-index: 101;
+    animation: slideIn 0.3s ease forwards;
+}
+
+/* Panel Header */
+.panel-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.panel-close {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.panel-close:hover {
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+}
+
+.panel-item-info {
+    flex: 1;
+}
+
+.panel-item-category {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    background: rgba(139, 92, 246, 0.15);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    color: var(--color-primary-light);
+    margin-bottom: var(--space-2);
+}
+
+.panel-item-label {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+}
+
+.panel-item-desc {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Panel Content */
+.panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-6);
+}
+
+.panel-section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Retailer Cards */
+.retailer-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.retailer-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.retailer-card:hover {
+    background: var(--bg-glass-hover);
+    transform: translateX(4px);
+}
+
+.retailer-rank {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.retailer-rank.best {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.retailer-rank.official {
+    background: rgba(34, 197, 94, 0.2);
+    color: var(--color-success);
+}
+
+.retailer-rank.default {
+    background: var(--bg-glass);
+    color: var(--text-secondary);
+}
+
+.retailer-logo {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-glass);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-xl);
+    flex-shrink: 0;
+}
+
+.retailer-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.retailer-name {
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.official-badge {
+    padding: var(--space-1) var(--space-2);
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--color-success);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+}
+
+.best-price-badge {
+    padding: var(--space-1) var(--space-2);
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+}
+
+.retailer-shipping {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin-top: var(--space-1);
+}
+
+.retailer-price {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.price-current {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.price-original {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+}
+
+.price-discount {
+    font-size: var(--font-size-xs);
+    color: var(--color-success);
+    font-weight: 500;
+}
+
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-size-xs);
+    margin-top: var(--space-1);
+}
+
+.stock-badge.in-stock {
+    color: var(--color-success);
+}
+
+.stock-badge.out-of-stock {
+    color: var(--color-error);
+}
+
+.retailer-arrow {
+    color: var(--text-tertiary);
+    font-size: var(--font-size-lg);
+    transition: transform var(--transition-fast);
+}
+
+.retailer-card:hover .retailer-arrow {
+    transform: translateX(4px);
+    color: var(--color-primary);
+}
+
+/* Loading State */
+.panel-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-10);
+    text-align: center;
+}
+
+.panel-loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--bg-glass);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: var(--space-4);
+}
+
+.panel-loading-text {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .price-panel {
+        max-width: 100%;
+        top: auto;
+        height: 85vh;
+        border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        animation: slideUp 0.3s ease forwards;
+    }
+
+    .panel-header {
+        padding: var(--space-4);
+    }
+
+    .panel-content {
+        padding: var(--space-4);
+    }
+}

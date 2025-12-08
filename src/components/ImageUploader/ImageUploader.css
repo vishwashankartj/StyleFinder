@@ -1,0 +1,212 @@
+/* Image Uploader Styles */
+.uploader-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8) var(--space-4);
+    position: relative;
+}
+
+.uploader-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+    animation: slideUp 0.5s ease forwards;
+}
+
+.uploader-title {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+}
+
+.uploader-subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+}
+
+/* Dropzone */
+.dropzone {
+    width: 100%;
+    max-width: 600px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-10);
+    border: 2px dashed rgba(139, 92, 246, 0.4);
+    border-radius: var(--radius-2xl);
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    animation: slideUp 0.6s ease forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+}
+
+.dropzone:hover,
+.dropzone.active {
+    border-color: var(--color-primary);
+    background: var(--bg-glass-hover);
+    box-shadow: var(--shadow-glow);
+}
+
+.dropzone.error {
+    border-color: var(--color-error);
+}
+
+.dropzone-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-xl);
+    font-size: 2.5rem;
+    margin-bottom: var(--space-6);
+    animation: float 3s ease-in-out infinite;
+}
+
+.dropzone-text {
+    text-align: center;
+}
+
+.dropzone-title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+}
+
+.dropzone-subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-4);
+}
+
+.dropzone-formats {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+}
+
+.format-badge {
+    padding: var(--space-1) var(--space-3);
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    color: var(--color-primary-light);
+    font-weight: 500;
+}
+
+/* Preview */
+.preview-container {
+    width: 100%;
+    max-width: 600px;
+    animation: slideUp 0.5s ease forwards;
+}
+
+.preview-image-wrapper {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--bg-tertiary);
+}
+
+.preview-image {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    display: block;
+}
+
+.preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-4);
+}
+
+.preview-filename {
+    color: white;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.preview-actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    margin-top: var(--space-6);
+}
+
+/* Error Message */
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radius-lg);
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-4);
+    animation: slideUp 0.3s ease forwards;
+}
+
+/* Back Button */
+.back-button {
+    position: absolute;
+    top: var(--space-6);
+    left: var(--space-6);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.back-button:hover {
+    color: var(--text-primary);
+}
+
+/* Hidden Input */
+.hidden-input {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dropzone {
+        min-height: 280px;
+        padding: var(--space-6);
+    }
+
+    .dropzone-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .preview-actions {
+        flex-direction: column;
+    }
+
+    .preview-actions .btn {
+        width: 100%;
+    }
+}

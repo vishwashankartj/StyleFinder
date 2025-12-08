@@ -1,4 +1,4 @@
-# FashionFindr 🔍👗
+# FashionFindr 🔍
 
 AI-powered fashion identification and price comparison web application.
 
